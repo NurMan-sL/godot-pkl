@@ -1,0 +1,105 @@
+[gd_scene load_steps=9 format=3 uid="uid://cva65pib0exuy"]
+
+[ext_resource type="Script" uid="uid://cfshw8goq45vo" path="res://player.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://ihjxfat3k87r" path="res://main.gd" id="1_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://cbp4nxtxcuq3b" path="res://icon.svg" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dj8i72jh4y7g6" path="res://npc.tscn" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://ve3saoa84gsg" path="res://price.gd" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://dx0ctlkk5gynw" path="res://npc_spawner.gd" id="6_7mycd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
+size = Vector2(19, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(90.5, 76)
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_1bvp3")
+
+[node name="player" type="Node2D" parent="."]
+script = ExtResource("1_0xm2m")
+
+[node name="Sprite2D" type="Sprite2D" parent="player"]
+position = Vector2(574, 336)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_h2yge")
+
+[node name="Timer" type="Timer" parent="player"]
+autostart = true
+
+[node name="Label" type="Label" parent="player"]
+offset_left = 386.0
+offset_top = 189.0
+offset_right = 766.0
+offset_bottom = 258.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="npc_spawner" type="Node2D" parent="."]
+position = Vector2(365, 433)
+script = ExtResource("6_7mycd")
+
+[node name="upgrade_crpd" type="Button" parent="."]
+offset_left = 658.0
+offset_top = 306.0
+offset_right = 811.0
+offset_bottom = 360.0
+text = "UPGRADE"
+
+[node name="npc" parent="." instance=ExtResource("4_1bvp3")]
+position = Vector2(439, 433)
+
+[node name="area2d info" type="Node2D" parent="."]
+
+[node name="stop" type="Area2D" parent="area2d info"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area2d info/stop"]
+position = Vector2(598.5, 441)
+shape = SubResource("RectangleShape2D_7mycd")
+
+[node name="exit" type="Area2D" parent="area2d info"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area2d info/exit"]
+position = Vector2(1230, 436)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Icon" type="Sprite2D" parent="."]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(382.5, 232.25)
+scale = Vector2(0.28906244, 0.26171872)
+texture = ExtResource("2_h2yge")
+
+[node name="price" type="Node2D" parent="."]
+position = Vector2(204, 50)
+script = ExtResource("5_lquwl")
+
+[node name="Button2" type="Button" parent="price"]
+offset_left = 488.0
+offset_top = 215.0
+offset_right = 524.0
+offset_bottom = 247.0
+text = "-"
+metadata/_edit_lock_ = true
+
+[node name="Button" type="Button" parent="price"]
+offset_left = 537.0
+offset_top = 215.0
+offset_right = 574.0
+offset_bottom = 247.0
+text = "+"
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="price"]
+offset_left = 509.0
+offset_top = 179.0
+offset_right = 549.0
+offset_bottom = 202.0
+
+[connection signal="timeout" from="player/Timer" to="player" method="_on_timer_timeout"]
+[connection signal="pressed" from="upgrade_crpd" to="player" method="_on_button_pressed"]
+[connection signal="area_entered" from="area2d info/stop" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_entered" from="area2d info/stop" to="npc" method="_on_stop_area_entered"]
+[connection signal="area_entered" from="area2d info/exit" to="npc" method="_on_exit_area_entered"]
+[connection signal="area_entered" from="area2d info/exit" to="npc_spawner" method="_on_exit_area_entered"]
+[connection signal="pressed" from="price/Button2" to="price" method="_on_button_2_pressed"]
+[connection signal="pressed" from="price/Button" to="price" method="_on_button_pressed"]
